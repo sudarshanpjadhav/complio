@@ -1,0 +1,43 @@
+version: '3'
+
+services:
+
+  # MongoDB database
+  db:
+    image: mongo:4.4
+    volumes:
+      - db-data:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+    ports:
+      - 27017:27017
+
+  # Node.js backend
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - 3000:3000
+    environment:
+      NODE_ENV: development
+      MONGO_URI: mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@db:27017
+    depends_on:
+      - db
+
+  # React frontend
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - 3001:3001
+    environment:
+      NODE_ENV: development
+      API_URL: http://backend:3000/api
+    depends_on:
+      - backend
+
+volumes:
+  db-data:

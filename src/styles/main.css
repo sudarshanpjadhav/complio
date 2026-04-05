@@ -1,0 +1,115 @@
+/**
+ * main.css
+ * 
+ * This file contains the base styles for the Complio application,
+ * following the Noxen CSS design system. It includes Tailwind CSS
+ * utility imports and custom styles for the earthy, minimalist
+ * aesthetic.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #5C6B57;
+  --color-secondary: #8C9B7F;
+  --color-accent: #C4D1B8;
+  --color-background: #F5F5F5;
+  --color-text: #333333;
+  --color-error: #C44444;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: var(--color-secondary);
+  }
+}
+
+button,
+.btn {
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: var(--color-secondary);
+  }
+
+  &.btn-secondary {
+    background-color: var(--color-secondary);
+
+    &:hover {
+      background-color: var(--color-accent);
+    }
+  }
+
+  &.btn-error {
+    background-color: var(--color-error);
+
+    &:hover {
+      background-color: #B33333;
+    }
+  }
+}
+
+input,
+textarea,
+select {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 0.5rem;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+
+  &.error {
+    border-color: var(--color-error);
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.alert {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  border-radius: 4px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+
+  &.error {
+    background-color: var(--color-error);
+    color: #fff;
+  }
+}

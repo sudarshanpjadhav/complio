@@ -1,0 +1,60 @@
+name: Complio CI/CD
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+    
+    env:
+      NODE_VERSION: 16.x
+      PYTHON_VERSION: 3.9
+      
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+        
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        npm ci
+        
+    - name: Lint code
+      run: |
+        flake8 .
+        npm run lint
+        
+    - name: Run tests
+      run: |
+        pytest tests/
+        npm test
+        
+    - name: Build frontend
+      run: npm run build
+      
+    - name: Build backend
+      run: python -m complio.main
+      
+    - name: Deploy to production
+      env:
+        HOST: ${{ secrets.HOST }}
+        USERNAME: ${{ secrets.USERNAME }}
+        PASSWORD: ${{ secrets.PASSWORD }}
+      run: |
+        scp -r build/* $USERNAME@$HOST:/var/www/complio
+        ssh $USERNAME@$HOST 'systemctl restart complio'
